@@ -1,0 +1,13 @@
+import api from './index'
+export const getSupplierProducts = params => api.get('/supplier/products', { params })
+export const createProduct = data => api.post('/supplier/products', data)
+export const updateProduct = (id, data) => api.put('/supplier/products/' + id, data)
+export const deleteProduct = id => api.delete('/supplier/products/' + id)
+export const updateProductStatus = (id, status) => api.put('/supplier/products/' + id + '/status', { status })
+export const getSupplierInventory = params => api.get('/supplier/inventory', { params })
+export const addSupplierStock = data => api.post('/supplier/inventory/add', data)
+export const adjustSupplierStock = data => api.post('/supplier/inventory/adjust', data)
+export const getSupplierStats = () => api.get('/supplier/stats')
+export const getSupplierWarning = () => api.get('/supplier/warning')
+export const getSupplierOrders = params => api.get('/supplier/orders', { params })
+export const shipSupplierOrder = (id, data) => api.put('/supplier/orders/' + id + '/ship', data)
